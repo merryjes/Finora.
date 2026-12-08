@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: finora-api
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+# Database, Supabase JWT verification, and allowed web origins will be added
+# in later milestones. Never place credentials or service-role keys in source.
