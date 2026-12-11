@@ -1,25 +1,51 @@
- SmartAccounting
+# Finora.
 
-A JavaFX-based desktop accounting system designed to organize and simplify essential accounting operations through a clean, elegant, and user-friendly interface.
+A modern financial management platform designed to simplify business accounting and personal finance through an organized, intuitive, and accessible experience.
 
-About the Project
+## About the Project
 
-SmartAccounting is a desktop application developed using Java and JavaFX, with MySQL as its database management system.
+**Finora** is an evolving financial management platform that aims to bring essential accounting operations and personal financial planning together in one place.
 
-It brings together essential accounting functions in one application, featuring a custom Dark Mokka interface for a more organized and comfortable user experience.
+The project builds upon the foundation of **SmartAccounting**, an existing JavaFX-based desktop accounting application developed using Java and MySQL. Finora expands this foundation toward a web-based platform, with the goal of providing a shared and consistent accounting experience across desktop and web environments.
 
-Features
+The platform is being developed with a focus on accuracy, data organization, usability, and secure business workspaces.
 
-- Chart of Accounts – Organizes business accounts.
-- Journal Entry – Records financial transactions.
-- General Journal – Displays recorded journal entries.
-- General Ledger– Organizes transactions by account.
-- Trial Balance – Presents account balances.
-- Adjustments – Manages adjusting entries.
-- Income Statement – Presents revenues and expenses.
+## Planned Features
 
-## Technologies Used
+### Business Accounting
+- **Chart of Accounts** – Organizes accounts by classification and normal balance.
+- **Transaction Management** – Records and validates financial transactions using double-entry accounting.
+- **General Journal** – Maintains chronological records of journal entries.
+- **General Ledger** – Organizes transactions by account and tracks running balances.
+- **Trial Balance** – Summarizes account balances and checks debit-credit equality.
+- **Adjusting Entries** – Records adjustments separately while preserving original transactions.
+- **Adjusted Trial Balance** – Presents account balances after adjustments.
+- **Income Statement** – Summarizes revenues, expenses, and net income or loss.
 
+### Personal Finance
+- **Income and Expense Tracking** – Records personal financial activity.
+- **Budget Management** – Helps organize spending across categories.
+- **Savings Goals** – Tracks progress toward personal financial goals.
+- **Financial Overview** – Provides a summary of personal finances.
+
+### Platform Features
+- User registration and authentication
+- Multiple business workspaces
+- Business membership and team access
+- Search and transaction management
+- Financial reports and data exports
+
+## Technology Stack
+
+### Web Application
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS
+- Supabase Authentication
+- Supabase PostgreSQL
+
+### Original Desktop Application
 - Java 21
 - JavaFX 21
 - MySQL
@@ -27,15 +53,23 @@ Features
 - MySQL Connector/J
 - CSS
 
- Project Structure
+## Project Structure
 
 ```text
 SmartAccounting/
-├── lib/
-│   └── mysql-connector-j-9.7.0.jar
-├── resources/
-│   └── styles/
-│       └── mokka.css
+├── apps/
+│   └── web/
+│       └── src/
+│           ├── app/
+│           │   ├── auth/
+│           │   ├── dashboard/
+│           │   ├── login/
+│           │   └── signup/
+│           └── lib/
+│               └── supabase/
+├── supabase/
+│   ├── config.jsonc
+│   └── .gitignore
 ├── src/
 │   └── com/
 │       └── smartaccounting/
@@ -44,39 +78,93 @@ SmartAccounting/
 │           ├── model/
 │           ├── service/
 │           └── ui/
-└── .gitignore
+├── resources/
+│   └── styles/
+└── lib/
+    └── mysql-connector-j-9.7.0.jar
 ```
 
-Requirements
+## Getting Started
 
+### Prerequisites
+
+For the web application:
+- Node.js
+- npm
+- A Supabase project
+
+For the original desktop application:
 - JDK 21
 - JavaFX 21
 - MySQL Server
 - MySQL Connector/J
 
-## Database Configuration
+### Running the Web Application
 
-The application connects to a local MySQL database named `smart_accounting`.
+1. Clone the repository:
+
+   ```bash
+   git clone git@github.com:merryjes/Finora..git
+   ```
+
+2. Navigate to the web application:
+
+   ```bash
+   cd Finora./apps/web
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Configure your environment variables in `.env.local`:
+
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+   ```
+
+5. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+6. Open [http://localhost:3000](http://localhost:3000).
+
+### Running the Original Desktop Application
+
+The original SmartAccounting desktop application uses Java 21, JavaFX 21, and MySQL.
+
+Its main application class is:
+
+```text
+com.smartaccounting.ui.SmartAccountingApp
+```
 
 Database connection settings are located in:
 
-`src/com/smartaccounting/db/DatabaseConnection.java`
+```text
+src/com/smartaccounting/db/DatabaseConnection.java
+```
 
-Make sure your MySQL server is running and the database is configured before launching the application.
+Configure the local MySQL database before launching the application.
 
-## Running the Application
+## Development Status
 
-Compile and launch the application using your Java 21 and JavaFX 21 installation.
+Finora is actively under development.
 
-The main application class is:
+The current web foundation includes the initial homepage, authentication pages, Supabase client configuration, and dashboard foundation. Business accounting modules, personal finance functionality, database-backed transactions, and reporting features are still being developed.
 
-`com.smartaccounting.ui.SmartAccountingApp`
+The original SmartAccounting JavaFX application remains part of the project's development history and is preserved separately from the evolving web platform.
 
-Project Purpose
+## Project Purpose
 
-This project was developed to apply programming and accounting concepts through the creation of a functional desktop accounting application.
+Finora is being developed to bring together software development and accounting principles in a practical financial management platform. Its goal is to make accounting workflows more organized, understandable, and accessible while supporting personal financial awareness.
 
 ---
 
-**SmartAccounting**  
-*Organized accounting. Simplified management.*
+**Finora.**  
+*Clarity in every number.*
