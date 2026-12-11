@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 
 type Transaction = {
   id: number;
@@ -56,6 +57,44 @@ function money(value: number) {
 }
 
 export default function Home() {
+  const [displayName, setDisplayName] = useState("Account");
+
+  useEffect(() => {
+    const supabase = createClient();
+    let active = true;
+
+    async function loadUser() {
+      const { data: { user }, error } = await supabase.auth.getUser();
+
+      if (!active) return;
+
+      if (error || !user) {
+        setDisplayName("Account");
+        return;
+      }
+
+      const name =
+        user.user_metadata?.full_name?.trim() ||
+        user.email?.split("@")[0] ||
+        "Account";
+
+      setDisplayName(name);
+    }
+
+    loadUser();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const initials = displayName
+    .split(/\\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
+
   const [active, setActive] = useState("Overview");
   const [period, setPeriod] = useState("This month");
   const [query, setQuery] = useState("");
@@ -100,7 +139,7 @@ export default function Home() {
         </nav>
         <div className="sidebar-bottom">
           <div className="help-card"><div className="help-icon">?</div><div><strong>Need a hand?</strong><span>Visit our help center</span></div><Icon name="chevron" size={15} /></div>
-          <div className="profile-row"><div className="profile-avatar">JD</div><div className="profile-copy"><strong>Jordan Davis</strong><span>Owner</span></div><button className="icon-button" aria-label="Profile options"><Icon name="dots" /></button></div>
+          <div className="profile-row"><div className="profile-avatar">{initials}</div><div className="profile-copy"><strong>{displayName}</strong><span>Owner</span></div><button className="icon-button" aria-label="Profile options"><Icon name="dots" /></button></div>
         </div>
       </aside>
 
@@ -110,13 +149,13 @@ export default function Home() {
           <div className="top-actions">
             <label className="search-box"><Icon name="search" size={17} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search anything..." /></label>
             <button className="icon-button notification" aria-label="Notifications"><Icon name="bell" /><i /></button>
-            <div className="top-avatar">JD</div>
+            <div className="top-avatar">{initials}</div>
           </div>
         </header>
 
         <div className="content">
           <div className="welcome-row">
-            <div><p className="eyebrow">MONDAY, DECEMBER 7, 2026</p><h1>{active === "Overview" ? "Good morning, Jordan" : active}</h1><p className="subtitle">{active === "Overview" ? "Here’s what’s happening with your business today." : `A clear view of your ${active.toLowerCase()} activity.`}</p></div>
+            <div><p className="eyebrow">MONDAY, DECEMBER 7, 2026</p><h1>{active === "Overview" ? `Good morning, ${displayName.split(/\\s+/)[0]}` : active}</h1><p className="subtitle">{active === "Overview" ? "Here’s what’s happening with your business today." : `A clear view of your ${active.toLowerCase()} activity.`}</p></div>
             <div className="welcome-actions"><button className="button button-secondary" onClick={() => setPeriod(period === "This month" ? "Last month" : "This month")}><Icon name="calendar" size={16} />{period}<Icon name="down" size={14} /></button><button className="button button-primary" onClick={() => setShowModal(true)}><Icon name="plus" size={17} />New transaction</button></div>
           </div>
 
